@@ -63,6 +63,7 @@ public:
     FPFR0.SetReg(ReadRegU64(Key, "CP 4027"));
 
     DCZID.SetReg(Get_DCZID_EL0());
+    CTRReg = ReadRegU64(Key, "CP 5801");
     FillFeatureFlags();
   }
 };
@@ -151,7 +152,7 @@ CPUFeatures::CPUFeatures(FEXCore::Context::Context& CTX) {
   CpuInfo.ProcessorRevision |= (FamilyIdentifier & 0xf0) << 4;                                  // Model
   CpuInfo.ProcessorRevision |= FamilyIdentifier & 0xf;                                          // Stepping
   // 8-bits in CPUID 01.ebx for up to 256 cores.
-  CpuInfo.MaximumProcessors = ((CPUIDResult01.ebx >> 16) & 0xFF) + 1;
+  CpuInfo.MaximumProcessors = (CPUIDResult01.ebx >> 16) & 0xFF;
 }
 
 bool CPUFeatures::IsFeaturePresent(uint32_t Feature) {
